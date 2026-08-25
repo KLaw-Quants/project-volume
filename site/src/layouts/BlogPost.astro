@@ -1,0 +1,48 @@
+---
+import Layout from "./Layout.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  tags?: string[];
+}
+
+const { title, description, pubDate, updatedDate, tags = [] } = Astro.props;
+
+const dateFormat: Intl.DateTimeFormatOptions = {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+};
+---
+
+<Layout title={title} description={description}>
+  <article class="post">
+    <header>
+      <h1>{title}</h1>
+      <time datetime={pubDate.toISOString()}>
+        {pubDate.toLocaleDateString("zh-CN", dateFormat)}
+      </time>
+      {
+        updatedDate && (
+          <span>
+            {" "}
+            （更新于 {updatedDate.toLocaleDateString("zh-CN", dateFormat)}）
+          </span>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <div class="tags">
+            {tags.map((tag) => (
+              <span>{tag}</span>
+            ))}
+          </div>
+        )
+      }
+    </header>
+    <slot />
+  </article>
+</Layout>

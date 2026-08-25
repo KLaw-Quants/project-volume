@@ -1,0 +1,19 @@
+---
+// import.meta.env.BASE_URL 会自动带上 astro.config.mjs 里配置的 base（例如 "/project-volume/"），
+// 部署到 GitHub Pages 项目页时链接才不会 404。本地开发时 BASE_URL 就是 "/"。
+const base = import.meta.env.BASE_URL;
+const nav = [
+  { href: base, label: "首页" },
+  { href: `${base}about/`, label: "关于" },
+  { href: `${base}rss.xml`, label: "RSS" },
+];
+---
+
+<header class="site-header">
+  <div class="wrapper">
+    <a class="brand" href={base}>我的博客</a>
+    <nav class="site-nav">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</header>
